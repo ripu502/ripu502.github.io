@@ -98,6 +98,14 @@
       box-shadow: var(--shadow);
     }
 
+    .card-button {
+      width: 100%;
+      border: 0;
+      text-align: left;
+      cursor: pointer;
+      font: inherit;
+    }
+
     .card:hover,
     .card:focus-visible {
       border-color: #b9c6df;
@@ -150,6 +158,80 @@
       border-radius: 12px;
       background: #fff;
       color: var(--muted);
+    }
+
+    body.modal-open {
+      overflow: hidden;
+    }
+
+    .modal[hidden] {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(2, 6, 23, 0.72);
+      backdrop-filter: blur(2px);
+    }
+
+    .modal-dialog {
+      width: min(920px, 100%);
+      height: min(92vh, 860px);
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      box-shadow: 0 28px 55px rgba(15, 23, 42, 0.35);
+      display: flex;
+      flex-direction: column;
+    }
+
+    .modal-header {
+      min-height: 56px;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid #e2e8f0;
+      background: #f8fafc;
+    }
+
+    .modal-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .modal-close {
+      border: 1px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      border-radius: 10px;
+      min-height: 36px;
+      padding: 0 12px;
+      font: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .modal-close:hover,
+    .modal-close:focus-visible {
+      border-color: #94a3b8;
+      background: #f1f5f9;
+    }
+
+    .modal-frame {
+      width: 100%;
+      flex: 1;
+      border: 0;
     }
 
     @media (max-width: 700px) {
@@ -226,6 +308,21 @@
         font-size: 0.75rem;
         line-height: 1.25;
         font-weight: 500;
+      }
+
+      .modal {
+        padding: 10px;
+      }
+
+      .modal-dialog {
+        width: 100%;
+        height: 94vh;
+        border-radius: 14px;
+      }
+
+      .modal-header {
+        min-height: 52px;
+        padding: 8px 10px;
       }
     }
   </style>
@@ -339,58 +436,98 @@
           </div>
         </a>
 
-        <!-- ...existing code... -->
-<a
-  class="card"
-  href="https://ripu502.github.io/JavaBE/"
-  target="_blank"
-  rel="noopener noreferrer"
-  data-title="Java Docs"
-  data-tags="java docs"
-  aria-label="Open Java Docs"
->
-  <div class="thumb" aria-hidden="true">
-    <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thumbnail for Java Docs">
-      <defs>
-        <linearGradient id="javaBg" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#3e2723"/>
-          <stop offset="100%" stop-color="#6d4c41"/>
-        </linearGradient>
-      </defs>
+        <button
+          id="expenseTrackerCard"
+          class="card card-button"
+          type="button"
+          data-title="Expense Tracker"
+          data-tags="expense tracking finance google form"
+          aria-label="Open Expense Tracker"
+          aria-haspopup="dialog"
+          aria-controls="expenseModal"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thumbnail for Expense Tracker">
+              <defs>
+                <linearGradient id="expenseBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="100%" stop-color="#7c3aed"/>
+                </linearGradient>
+              </defs>
+              <rect width="800" height="450" fill="url(#expenseBg)"/>
+              <rect x="62" y="56" width="676" height="338" rx="24" fill="#120f2b" stroke="#4c1d95" stroke-width="2"/>
+              <rect x="90" y="94" width="620" height="58" rx="14" fill="#2e1065"/>
+              <text x="120" y="130" fill="#ddd6fe" font-size="24" font-family="Satoshi, Arial, sans-serif">Monthly Expense</text>
+              <rect x="90" y="175" width="300" height="180" rx="16" fill="#ede9fe"/>
+              <rect x="430" y="175" width="280" height="180" rx="16" fill="#312e81"/>
+              <rect x="118" y="206" width="220" height="14" rx="7" fill="#8b5cf6"/>
+              <rect x="118" y="236" width="170" height="12" rx="6" fill="#c4b5fd"/>
+              <rect x="118" y="262" width="200" height="12" rx="6" fill="#c4b5fd"/>
+              <rect x="118" y="288" width="130" height="12" rx="6" fill="#c4b5fd"/>
+              <path d="M468 312 L522 260 L566 285 L618 215 L674 243" fill="none" stroke="#a78bfa" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="522" cy="260" r="9" fill="#ddd6fe"/>
+              <circle cx="566" cy="285" r="9" fill="#ddd6fe"/>
+              <circle cx="618" cy="215" r="9" fill="#ddd6fe"/>
+              <text x="472" y="240" fill="#ede9fe" font-size="30" font-weight="700" font-family="Satoshi, Arial, sans-serif">₹ Track</text>
+            </svg>
+          </div>
+          <div class="content">
+            <span class="tag" style="background:#ede9fe;color:#4c1d95;">Expense</span>
+            <h3>Expense Tracker</h3>
+            <p>Open expense tracking form in a popup dialog.</p>
+          </div>
+        </button>
 
-      <rect width="800" height="450" fill="url(#javaBg)"/>
-      <rect x="60" y="60" width="680" height="330" rx="20" fill="#2a1f1b" stroke="#8d6e63" stroke-width="2"/>
+        <a
+          class="card"
+          href="https://ripu502.github.io/JavaBE/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-title="Java Docs"
+          data-tags="java docs"
+          aria-label="Open Java Docs"
+        >
+          <div class="thumb" aria-hidden="true">
+            <svg viewBox="0 0 800 450" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thumbnail for Java Docs">
+              <defs>
+                <linearGradient id="javaBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#3e2723"/>
+                  <stop offset="100%" stop-color="#6d4c41"/>
+                </linearGradient>
+              </defs>
 
-      <!-- top bar -->
-      <rect x="60" y="60" width="680" height="48" rx="20" fill="#3b2f2b"/>
-      <circle cx="98" cy="84" r="7" fill="#ef4444"/>
-      <circle cx="125" cy="84" r="7" fill="#f59e0b"/>
-      <circle cx="152" cy="84" r="7" fill="#22c55e"/>
+              <rect width="800" height="450" fill="url(#javaBg)"/>
+              <rect x="60" y="60" width="680" height="330" rx="20" fill="#2a1f1b" stroke="#8d6e63" stroke-width="2"/>
 
-      <!-- left panel (docs lines) -->
-      <rect x="110" y="140" width="300" height="210" rx="12" fill="#332722" stroke="#8d6e63"/>
-      <rect x="135" y="170" width="220" height="14" rx="7" fill="#d7ccc8"/>
-      <rect x="135" y="198" width="180" height="10" rx="5" fill="#bcaaa4"/>
-      <rect x="135" y="220" width="230" height="10" rx="5" fill="#bcaaa4"/>
-      <rect x="135" y="242" width="160" height="10" rx="5" fill="#bcaaa4"/>
-      <rect x="135" y="274" width="130" height="32" rx="8" fill="#6d4c41"/>
+              <!-- top bar -->
+              <rect x="60" y="60" width="680" height="48" rx="20" fill="#3b2f2b"/>
+              <circle cx="98" cy="84" r="7" fill="#ef4444"/>
+              <circle cx="125" cy="84" r="7" fill="#f59e0b"/>
+              <circle cx="152" cy="84" r="7" fill="#22c55e"/>
 
-      <!-- right panel (Java mark) -->
-      <rect x="450" y="140" width="230" height="210" rx="12" fill="#efebe9"/>
-      <text x="490" y="225" fill="#4e342e" font-size="64" font-weight="700" font-family="Satoshi, Arial, sans-serif">J</text>
-      <path d="M545 185 C560 165, 580 165, 592 184" fill="none" stroke="#8d6e63" stroke-width="6" stroke-linecap="round"/>
-      <path d="M540 205 C560 188, 585 188, 600 206" fill="none" stroke="#a1887f" stroke-width="5" stroke-linecap="round"/>
-      <rect x="500" y="250" width="95" height="38" rx="10" fill="#d7ccc8" stroke="#a1887f"/>
-      <text x="513" y="275" fill="#4e342e" font-size="20" font-weight="700" font-family="Satoshi, Arial, sans-serif">DOCS</text>
-    </svg>
-  </div>
-  <div class="content">
-    <span class="tag" style="background:#efebe9;color:#4e342e;">Java</span>
-    <h3>Java Docs</h3>
-    <p>Quick access to Java backend documentation and resources.</p>
-  </div>
-</a>
-<!-- ...existing code... -->
+              <!-- left panel (docs lines) -->
+              <rect x="110" y="140" width="300" height="210" rx="12" fill="#332722" stroke="#8d6e63"/>
+              <rect x="135" y="170" width="220" height="14" rx="7" fill="#d7ccc8"/>
+              <rect x="135" y="198" width="180" height="10" rx="5" fill="#bcaaa4"/>
+              <rect x="135" y="220" width="230" height="10" rx="5" fill="#bcaaa4"/>
+              <rect x="135" y="242" width="160" height="10" rx="5" fill="#bcaaa4"/>
+              <rect x="135" y="274" width="130" height="32" rx="8" fill="#6d4c41"/>
+
+              <!-- right panel (Java mark) -->
+              <rect x="450" y="140" width="230" height="210" rx="12" fill="#efebe9"/>
+              <text x="490" y="225" fill="#4e342e" font-size="64" font-weight="700" font-family="Satoshi, Arial, sans-serif">J</text>
+              <path d="M545 185 C560 165, 580 165, 592 184" fill="none" stroke="#8d6e63" stroke-width="6" stroke-linecap="round"/>
+              <path d="M540 205 C560 188, 585 188, 600 206" fill="none" stroke="#a1887f" stroke-width="5" stroke-linecap="round"/>
+              <rect x="500" y="250" width="95" height="38" rx="10" fill="#d7ccc8" stroke="#a1887f"/>
+              <text x="513" y="275" fill="#4e342e" font-size="20" font-weight="700" font-family="Satoshi, Arial, sans-serif">DOCS</text>
+            </svg>
+          </div>
+          <div class="content">
+            <span class="tag" style="background:#efebe9;color:#4e342e;">Java</span>
+            <h3>Java Docs</h3>
+            <p>Quick access to Java backend documentation and resources.</p>
+          </div>
+        </a>
 
 
 
@@ -403,10 +540,32 @@
     </section>
   </main>
 
+  <div id="expenseModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="expenseModalTitle" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="expenseModalTitle" class="modal-title">Expense Tracking</h3>
+        <button id="closeExpenseModal" class="modal-close" type="button" aria-label="Close popup">Close</button>
+      </div>
+      <iframe
+        class="modal-frame"
+        src="https://docs.google.com/forms/d/e/1FAIpQLSevu_guZz2wBM21hHctwlNiavQx3_Pl-Bi9K1Az10Q7ztKFGg/viewform?embedded=true"
+        width="640"
+        height="1625"
+        frameborder="0"
+        marginheight="0"
+        marginwidth="0"
+        title="Expense tracking form"
+      >Loading…</iframe>
+    </div>
+  </div>
+
   <script>
     const searchInput = document.getElementById('searchBlocks');
     const cards = Array.from(document.querySelectorAll('.card'));
     const emptyState = document.getElementById('emptyState');
+    const expenseTrackerCard = document.getElementById('expenseTrackerCard');
+    const expenseModal = document.getElementById('expenseModal');
+    const closeExpenseModal = document.getElementById('closeExpenseModal');
 
     function filterCards() {
       const query = searchInput.value.trim().toLowerCase();
@@ -422,7 +581,33 @@
       emptyState.style.display = visible === 0 ? 'block' : 'none';
     }
 
+    function openExpenseModal() {
+      expenseModal.hidden = false;
+      document.body.classList.add('modal-open');
+      closeExpenseModal.focus();
+    }
+
+    function hideExpenseModal() {
+      expenseModal.hidden = true;
+      document.body.classList.remove('modal-open');
+      expenseTrackerCard.focus();
+    }
+
     searchInput.addEventListener('input', filterCards);
+    expenseTrackerCard.addEventListener('click', openExpenseModal);
+    closeExpenseModal.addEventListener('click', hideExpenseModal);
+
+    expenseModal.addEventListener('click', (event) => {
+      if (event.target === expenseModal) {
+        hideExpenseModal();
+      }
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && !expenseModal.hidden) {
+        hideExpenseModal();
+      }
+    });
   </script>
 </body>
 </html>
