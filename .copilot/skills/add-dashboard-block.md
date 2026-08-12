@@ -34,7 +34,6 @@ Ask these questions one at a time and wait for each answer before asking the nex
 4. **Category / Tag** — Ask: "What category or tag label should appear on the card? (e.g. Finance, Fitness, Coding, Private)" (freeform)
 5. **Description** — Ask: "Write a short one-line description for this block." (freeform)
 6. **Color theme** — Ask: "Pick a color theme for the card thumbnail." with choices: `["Red", "Blue", "Green", "Purple", "Orange", "Gray", "Dark"]`
-7. **SVG idea** — Ask: "Do you have a specific idea/concept for the thumbnail SVG (e.g. an icon, shape, layout, or visual metaphor), or should I use the default card layout?" (freeform). If the user describes an idea, that description MUST drive the SVG design in STEP 3 instead of the default template. If the user says "default"/"no"/"you decide", use the default template as-is.
 
 If the user provided any of these values before being asked, still ask that question in sequence and treat their earlier value as unconfirmed until they answer.
 
@@ -60,14 +59,7 @@ Pick a unique `id` for the SVG gradient: use a camelCase version of the block ti
 
 ### STEP 3 — Generate the card HTML
 
-If the user gave a specific SVG idea in STEP 1 (Q7), design the `<svg>` block inside the `.thumb` div to match that idea (custom shapes/icon/layout) instead of the default inner-panel layout, while still:
-- keeping `viewBox="0 0 800 450"`
-- using the resolved gradient (`{{GRADIENT_ID}}`, `{{GRAD_START}}`, `{{GRAD_END}}`) as the background fill
-- using `{{ACCENT}}` and `{{THUMB_TEXT_BG}}` for foreground details so it matches the chosen color theme
-- keeping the `role="img"` and `aria-label="Thumbnail for {{TITLE}}"` attributes
-Before finalizing, show the user the SVG markup (or describe it) and confirm it matches their idea; iterate if they ask for changes.
-
-If the user said to use the default (no specific idea), use the template below. Fill every `{{placeholder}}`:
+Use the template below. Fill every `{{placeholder}}`:
 
 ```
 <!-- {{TITLE}} block -->
@@ -190,8 +182,7 @@ Then tell the user the branch was pushed and they can open a PR from `block/{{sl
 ## Important Rules
 
 - Always ask questions one at a time using `ask_user`.
-- Always ask all STEP 1 questions, including the SVG idea question. No exceptions.
-- If the user gave an SVG idea, the generated thumbnail must reflect that idea, not the generic default layout. Confirm the SVG design with the user before inserting it.
+- Always ask all STEP 1 questions. No exceptions.
 - Never invent values — use exactly what the user provides.
 - Never commit before the user explicitly approves.
 - The SVG `id` attributes for gradients must be unique across the file — check if the chosen `{{GRADIENT_ID}}` already exists in index.html before inserting; if it does, append a number (e.g. `gymBg2`).
