@@ -4,7 +4,19 @@ Use this skill to add a new block (card) to the ripu502.github.io dashboard.
 
 ## Trigger
 
-User says something like "add new block", "add block", "add a card", "new block" or similar.
+Invoke this skill when:
+- The user runs the slash command `/add-dashboard-block`, or
+- The user says something like "add new block", "add block", "add a card", "new block" or similar.
+
+## Execution Contract (MUST FOLLOW)
+
+Treat this workflow as a strict state machine:
+- Execute STEP 1 -> STEP 2 -> STEP 3 -> STEP 4 -> STEP 5 -> STEP 6 -> STEP 7 in order.
+- Do not skip, merge, reorder, or auto-complete steps.
+- Do not jump to git actions before completing all prior steps.
+- Ask all 6 STEP 1 questions every time (one by one with `ask_user`), even if the user already provided some details in free text. In that case, ask the same question as a confirmation question.
+- Never proceed to the next STEP 1 question until the current one is answered.
+- Never commit or push until explicit approval is received in STEP 6.
 
 ## Step-by-Step Workflow
 
@@ -22,6 +34,8 @@ Ask these questions one at a time and wait for each answer before asking the nex
 4. **Category / Tag** — Ask: "What category or tag label should appear on the card? (e.g. Finance, Fitness, Coding, Private)" (freeform)
 5. **Description** — Ask: "Write a short one-line description for this block." (freeform)
 6. **Color theme** — Ask: "Pick a color theme for the card thumbnail." with choices: `["Red", "Blue", "Green", "Purple", "Orange", "Gray", "Dark"]`
+
+If the user provided any of these values before being asked, still ask that question in sequence and treat their earlier value as unconfirmed until they answer.
 
 ---
 
@@ -142,13 +156,18 @@ Use the `edit` tool to make the insertion.
 Tell the user:
 > "✅ Card added to `index.html` on branch `block/{{slug}}`. Please review the change — open the file or the browser preview to confirm it looks right. Reply **'looks good'** (or similar) to commit and push, or tell me what to change."
 
+Then ask one explicit approval question using `ask_user` with choices:
+- `["Looks good - commit and push", "Needs changes"]`
+
 Then **stop and wait** for the user's response.
 
 ---
 
 ### STEP 7 — After approval: commit and push
 
-Once the user approves, run:
+Run this step only if the user explicitly approved in STEP 6 (for example: "Looks good - commit and push", "looks good", "approved", "go ahead").
+
+Once approved, run:
 
 ```powershell
 git -C "C:\Users\ripsingh\Desktop\CodeBase\ripudaman\ripu-dashboard\ripu502.github.io" add index.html
@@ -163,6 +182,7 @@ Then tell the user the branch was pushed and they can open a PR from `block/{{sl
 ## Important Rules
 
 - Always ask questions one at a time using `ask_user`.
+- Always ask all STEP 1 questions. No exceptions.
 - Never invent values — use exactly what the user provides.
 - Never commit before the user explicitly approves.
 - The SVG `id` attributes for gradients must be unique across the file — check if the chosen `{{GRADIENT_ID}}` already exists in index.html before inserting; if it does, append a number (e.g. `gymBg2`).
